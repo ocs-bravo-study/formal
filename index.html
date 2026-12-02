@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0b0a">
+<meta name="color-scheme" content="dark">
+<title>OCS Formal · Bravo Company</title>
+<link rel="icon" type="image/png" href="img/crest.png">
+<link rel="apple-touch-icon" href="img/crest.png">
+<style>
+  :root {
+    --bg: #0b0b0a;
+    --ink: #ece6d8;
+    --muted: #9c968a;
+    --faint: rgba(236, 230, 216, .12);
+    --gold: #d9c25a;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; color: var(--ink); font: 17px/1.65 var(--serif); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .wrap { max-width: 620px; margin: 0 auto; padding: 0 28px; }
+
+  /* Opening */
+  header.wrap { text-align: center; padding-top: 72px; padding-bottom: 56px; }
+  header img { width: 72px; height: 72px; display: block; margin: 0 auto 30px; }
+  .eyebrow, .label, nav a, .pdf, .resp-label, footer {
+    font-family: var(--sans); font-size: 11px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase;
+  }
+  .eyebrow { color: var(--gold); margin: 0; }
+  h1 { font-weight: 400; font-size: 46px; line-height: 1.1; letter-spacing: .01em; margin: 14px 0 10px; }
+  .date { font-style: italic; color: var(--muted); margin: 0; }
+  .rule { width: 36px; height: 1px; background: var(--gold); border: 0; margin: 34px auto 0; opacity: .7; }
+
+  /* Section links */
+  nav {
+    position: sticky; top: 0; z-index: 2;
+    background: rgba(11, 11, 10, .88); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    border-top: 1px solid var(--faint); border-bottom: 1px solid var(--faint);
+  }
+  nav .wrap { display: flex; justify-content: space-between; gap: 12px; padding-top: 15px; padding-bottom: 15px; }
+  nav a { text-decoration: none; color: var(--muted); letter-spacing: .16em; white-space: nowrap; transition: color .2s; }
+  nav a.on { color: var(--gold); }
+  @media (hover: hover) { nav a:hover { color: var(--gold); } }
+
+  /* Sections */
+  section { padding: 76px 0 8px; scroll-margin-top: 50px; }
+  .label { color: var(--gold); margin: 0 0 12px; }
+  h2 { font-weight: 400; font-size: 32px; line-height: 1.2; margin: 0; }
+  .sub { font-style: italic; color: var(--muted); margin: 6px 0 0; }
+  .pdf { display: inline-block; margin-top: 30px; color: var(--muted); text-decoration: none; letter-spacing: .16em;
+    border-bottom: 1px solid var(--faint); padding-bottom: 3px; }
+  @media (hover: hover) { .pdf:hover { color: var(--gold); border-color: var(--gold); } }
+  sup { font-size: .6em; line-height: 0; }
+
+  /* Sequence of events */
+  ol.events { list-style: none; margin: 30px 0 0; padding: 0; }
+  .events li { display: grid; grid-template-columns: 92px 1fr; gap: 16px; padding: 13px 0; border-top: 1px solid var(--faint); }
+  .events li:last-child { border-bottom: 1px solid var(--faint); }
+  .events time { font-family: var(--sans); font-size: 14px; letter-spacing: .06em; font-variant-numeric: tabular-nums; color: var(--gold); padding-top: 3px; }
+  .events .ent { display: block; font-style: italic; font-size: 15px; color: var(--muted); }
+  .events li.after { color: var(--muted); }
+  .events li.after time { color: var(--muted); }
+
+  /* Toasts */
+  ol.toasts { list-style: none; margin: 30px 0 0; padding: 0; }
+  .toasts li { padding: 26px 0; border-top: 1px solid var(--faint); }
+  .toasts li:last-child { border-bottom: 1px solid var(--faint); }
+  .toasts p { margin: 0; color: var(--muted); }
+  .resp-label { display: block; color: var(--gold); margin: 14px 0 4px; letter-spacing: .22em; font-size: 10px; }
+  .toasts .resp { font-size: 23px; line-height: 1.3; color: var(--ink); }
+
+  /* Guest speaker */
+  .speaker { display: flex; gap: 22px; align-items: flex-end; margin: 30px 0; }
+  .speaker h3 { font-weight: 400; font-size: 27px; line-height: 1.2; margin: 0; }
+  .speaker img { width: 118px; height: auto; display: block; flex: none; border: 1px solid var(--faint); }
+  .speaker .label { margin-bottom: 8px; }
+  .bio p { margin: 0 0 1.1em; text-wrap: pretty; }
+
+  /* Alma mater */
+  .alma { text-align: center; }
+  .alma .verses { margin-top: 34px; font-size: min(19px, 4.4vw); line-height: 1.75; text-wrap: balance; }
+  .alma .verses p { margin: 0 0 1.5em; }
+  .alma .verses p:last-child { margin-bottom: 0; }
+
+  footer.wrap { text-align: center; color: var(--muted); padding-top: 88px; padding-bottom: calc(56px + env(safe-area-inset-bottom)); letter-spacing: .18em; }
+  footer img { width: 28px; height: 28px; display: block; margin: 0 auto 16px; opacity: .8; }
+
+  @media (max-width: 380px) {
+    .wrap { padding: 0 22px; }
+    nav a { letter-spacing: .1em; font-size: 10.5px; }
+    h1 { font-size: 40px; }
+    .events li { grid-template-columns: 84px 1fr; gap: 12px; }
+    .speaker img { width: 100px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <img src="img/crest.png" alt="OCS crest">
+  <p class="eyebrow">Bravo Company</p>
+  <h1>OCS Formal</h1>
+  <p class="date">16 December 2026</p>
+  <hr class="rule">
+</header>
+
+<nav aria-label="Sections">
+  <div class="wrap">
+    <a href="#schedule">Schedule</a>
+    <a href="#toasts">Toasts</a>
+    <a href="#speaker">Speaker</a>
+    <a href="#alma-mater">Alma Mater</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section id="schedule">
+    <p class="label">I</p>
+    <h2>Sequence of Events</h2>
+    <p class="sub">with Entertainment</p>
+    <ol class="events">
+      <li><time>1600</time><span>Social Hour / VIP Reception</span></li>
+      <li><time>1700</time><span>Call to Mess<span class="ent">Bugle</span></span></li>
+      <li><time>1730</time><span>Introduction (VoM)</span></li>
+      <li><time>1731</time><span>Posting of the Colors / National Anthem / Invocation<span class="ent">Vocalist / Music</span></span></li>
+      <li><time>1735</time><span>Toasts</span></li>
+      <li><time>1740</time><span>Guest Speaker Introduction</span></li>
+      <li><time>1745</time><span>Guest Speaker Remarks</span></li>
+      <li><time>1810</time><span>Gifts Presentation to Speaker</span></li>
+      <li><time>1815</time><span>Buffet line starts / Dinner / Videos<span class="ent">Light Dinner Music</span></span></li>
+      <li><time>1945</time><span>BN Closing Remarks</span></li>
+      <li><time>2000</time><span>Retirement of the Colors / OCS Alma Mater / Army Song<span class="ent">Music</span></span></li>
+      <li><time>2000–2130</time><span>Informal Activities<span class="ent">DJ</span></span></li>
+      <li class="after"><time>2130–2200</time><span>Load Bus</span></li>
+    </ol>
+    <a class="pdf" href="docs/sequence-of-events.pdf">Original PDF</a>
+  </section>
+
+  <section id="toasts">
+    <p class="label">II</p>
+    <h2>Toasts</h2>
+    <ol class="toasts">
+      <li>
+        <p>Ladies and Gentlemen, I would like to propose a toast to the United States of America.</p>
+        <span class="resp-label">Response</span><span class="resp">To the United States</span>
+      </li>
+      <li>
+        <p>Ladies and Gentlemen, I would like to propose a toast to our Commander in Chief.</p>
+        <span class="resp-label">Response</span><span class="resp">To the President</span>
+      </li>
+      <li>
+        <p>Ladies and Gentlemen, I would like to propose a toast to the United States Army.</p>
+        <span class="resp-label">Response</span><span class="resp">To the Army</span>
+      </li>
+      <li>
+        <p>Ladies and Gentlemen, I would like to propose a toast to the 199<sup>th</sup> Infantry Brigade.</p>
+        <span class="resp-label">Response</span><span class="resp">To the Red Catchers</span>
+      </li>
+      <li>
+        <p>Ladies and Gentlemen, I would like to propose a toast to the 3<sup>rd</sup> Battalion.</p>
+        <span class="resp-label">Response</span><span class="resp">To OCS.</span>
+      </li>
+      <li>
+        <p>Ladies and Gentlemen, I would like to propose a toast to Bravo Company and Officer Candidates Past, Present, and Future.</p>
+        <span class="resp-label">Response</span><span class="resp">To The Candidates</span>
+      </li>
+      <li>
+        <p>Ladies and Gentlemen, I propose a toast to the families and friends of the candidates and cadre.</p>
+        <span class="resp-label">Response</span><span class="resp">To the Families and Friends</span>
+      </li>
+      <li>
+        <p>Ladies and Gentlemen, I propose a toast to the ladies and honored guests.</p>
+        <span class="resp-label">Response</span><span class="resp">To the ladies and honored guests</span>
+      </li>
+    </ol>
+    <a class="pdf" href="docs/toasts.pdf">Original PDF</a>
+  </section>
+
+  <section id="speaker">
+    <p class="label">III</p>
+    <h2>Guest Speaker</h2>
+    <div class="speaker">
+      <img src="img/traver.jpg" alt="Brigadier General (Retired) Todd W. Traver" width="316" height="396">
+      <div>
+        <p class="sub" style="margin:0 0 6px">Brigadier General (Retired)</p>
+        <h3>Todd W. Traver</h3>
+      </div>
+    </div>
+    <div class="bio">
+      <p>Brig. Gen. (Ret.) Todd Traver is a native of Chatham, New York, and began his military career in June 1986 as an Ears, Nose and Throat Specialist. He served on active duty for four years and completed tours at Landstuhl Army Regional Medical Center, West Germany, and Walter Reed Army Medical Center, Washington, D.C. Traver reenlisted in June 1990 as an infantryman with the Massachusetts Army National Guard serving as an Infantry Fire Team Leader and Squad Leader with C Company, 1st Battalion, 104th Infantry Regiment, 26th Infantry Division (Yankee Division).</p>
+      <p>Traver received a direct commission in the Army Reserve Nurse Corps in December 1993. His assignments include Chemical Officer/Clinical Nurse, 364th Field Hospital, Albany, New York; Chemical Officer/Clinical Nurse, 348th General Hospital, Albany, New York; Battalion Operations Officer, 348th General Hospital, Albany, New York; and Training Support Officer, Northeast Medical Area Readiness Support Group, Staten Island, New York. He entered the Active Guard and Reserve Program in September 2007, and his assignments include: Manager Reserve Health Readiness Program, Headquarters, United States Army Reserve Command, Fort McPherson, Georgia; Chief of Credentialing, AMEDD Professional Management Command, Forest Park, Georgia; Commander, 429th Multifunctional Medical Battalion, Savannah, Georgia; Clinical Training Officer, Medical Readiness and Training Command, San Antonio, Texas; Assistant Chief of Staff/Director of Reserve Affairs, Headquarters, Department of the Army, Office of the Surgeon General, Falls Church, Virginia; Commander, AMEDD Professional Management Command, Forest Park, Georgia; Chief of Staff, 3rd Medical Command (Deployment Support), Gillem Enclave, Georgia; and Deputy Commanding General, 3rd Medical Command, Gillem Enclave. Traver culminated his 40 year career in March 2026 as the Deputy Commanding General, 807<sup>th</sup> Theater Medical Command, Fort Douglas, Utah.</p>
+      <p>Traver deployed in support of Operation Enduring Freedom and Operation Freedom’s Sentinel, where he served as the Commander, 3rd Multifunctional Medical Battalion (Provisional), Bagram, Afghanistan, with medical command and control over all Army echelon above brigade medical forces in the theater. He simultaneously served as the Deputy Commander of the Joint Task Force Medical - Afghanistan.</p>
+      <p>Traver holds a Bachelor of Science in Nursing from the University of Massachusetts - Amherst, a Master of Public Administration from Marist University, a Master of Strategic Studies from the U.S. Army War College, and a post graduate certificate in Healthcare Management from Columbia Southern University.</p>
+      <p>His military education includes the AMEDD Officer Basic and Advanced Courses, Officer and NCO NBC Defense Course, Combined Arms Exercise Course, Command and General Staff College – Intermediate Level Education, Contract Officer Representative Course, Defense Strategy Course, Reserve Component National Security Course, Medical Strategic Leadership Program, Joint and Combined Warfighter School - Hybrid Course, Senior Leaders Seminar, and Canadian Security Studies Program. Traver is also a Distinguished Graduate of the U.S. Army War College. He holds skill identifiers as a Civil Defense Officer, Strategist, Joint Planner, and the Army Medical Department “A” Proficiency Designator.</p>
+      <p>Traver’s awards and decorations include the Legion of Merit, Bronze Star Medal, Meritorious Service Medal, and others commensurate with his rank. He also earned the Meritorious Unit Commendation, Army Superior Unit Award, Army Staff Identification Badge, German Armed Forces Marksmanship Badge (Gold), and the German Armed Forces Proficiency Badge (Gold). He is the 2005 recipient of the Nurse Corps Award of Excellence and is a member of the Order of Military Medical Merit.</p>
+      <p>Traver is married to the former Georgine DeBell of East Chatham, New York, and they have five grown children and six grandchildren.</p>
+    </div>
+    <a class="pdf" href="docs/guest-speaker-bio.pdf">Original PDF</a>
+  </section>
+
+  <section id="alma-mater" class="alma">
+    <p class="label">IV</p>
+    <h2>The OCS Alma Mater</h2>
+    <div class="verses">
+      <p>Far across the Chattahoochee<br>To the Upatoi<br>OCS our Alma Mater<br>Army’s pride and joy!</p>
+      <p>Forward ever backward never<br>Faithfully we strive<br>To the ports of embarkation<br>Follow me with pride.</p>
+      <p>When it’s time and we are called<br>To guard our country’s might<br>We’ll be there with our heads held high<br>in peacetime and in fight.</p>
+      <p>Yearning ever, failing never<br>To guard the memory<br>The call is clear, we must meet the task<br>For freedom’s never free!</p>
+    </div>
+    <a class="pdf" href="docs/ocs-alma-mater.pdf">Original PDF</a>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <img src="img/crest.png" alt="">
+  Bravo Company · OCS
+</footer>
+
+<script>
+  // Light the section link for the part of the page on screen.
+  const links = [...document.querySelectorAll('nav a')];
+  const watch = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('main section').forEach(s => watch.observe(s));
+</script>
+</body>
+</html>
