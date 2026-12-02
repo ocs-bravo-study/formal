@@ -76,6 +76,8 @@
   .cover h1 { font: 400 88px/1.2 var(--script); margin: 2px -20px 6px; padding: 0 20px; }
   .host { font-weight: 600; font-size: 13.5px; line-height: 2.1; color: var(--ink); }
   .when { font-size: 23px; line-height: 1.45; color: var(--soft); margin: 0; }
+  .where { margin: 22px 0 0; font-size: 15.5px; line-height: 1.7; color: var(--soft); }
+  .where .venue { display: block; font: 600 14px/1.6 var(--caps); letter-spacing: .2em; margin: 0 -.2em 4px 0; color: var(--ink); }
   .program { margin-top: 30px; }
   .program .caps { font-size: 11px; margin-bottom: 10px; }
   .program a { display: block; text-decoration: none; padding: 8px 0; font: 500 16px/1.4 var(--caps); letter-spacing: .08em; color: var(--ink); }
@@ -84,13 +86,14 @@
   /* Cover intro: the emblem is stamped, "Formal" is written in, the rest rises in turn */
   .js .cover.pending > :not(.corners) { opacity: 0; }
   .cover.play .i0 { animation: stamp 1.2s cubic-bezier(.2, .8, .2, 1) both; }
-  .cover.play .i1, .cover.play .i3, .cover.play .i5, .cover.play .i6 { animation: rise .9s cubic-bezier(.2, .7, .2, 1) both; }
+  .cover.play .i1, .cover.play .i3, .cover.play .i5, .cover.play .i6, .cover.play .i7 { animation: rise .9s cubic-bezier(.2, .7, .2, 1) both; }
   .cover.play .i1 { animation-delay: .55s; }
   .cover.play .i2 { animation: write 1.35s cubic-bezier(.55, 0, .3, 1) .75s both, sheen 9s ease-in-out 2.2s infinite alternate; }
   .cover.play .i3 { animation-delay: 1.45s; }
   .cover.play .i4 { animation: draw .8s cubic-bezier(.2, .7, .2, 1) 1.65s both; }
   .cover.play .i5 { animation-delay: 1.85s; }
   .cover.play .i6 { animation-delay: 2.05s; }
+  .cover.play .i7 { animation-delay: 2.25s; }
   @keyframes stamp {
     0% { opacity: 0; transform: scale(1.14); filter: blur(6px) drop-shadow(0 2px 3px rgba(0, 0, 0, .7)); }
     60% { opacity: 1; transform: scale(.98); filter: blur(0) drop-shadow(0 2px 3px rgba(0, 0, 0, .7)); }
@@ -296,7 +299,8 @@
     <p class="caps host i3">Bravo Company<br>Class 001-27</p>
     <div class="orn i4" aria-hidden="true"><i></i></div>
     <p class="when italic i5">Wednesday<br>the sixteenth of December<br>two thousand twenty-six</p>
-    <nav class="program i6" aria-label="Program">
+    <p class="where i6"><span class="venue">The Bibb Mill</span>3715 1st Avenue<br>Columbus, Georgia 31904</p>
+    <nav class="program i7" aria-label="Program">
       <p class="caps">The Program</p>
       <a href="#schedule"><i>I</i>Sequence of Events</a>
       <a href="#toasts"><i>II</i>Toasts</a>
